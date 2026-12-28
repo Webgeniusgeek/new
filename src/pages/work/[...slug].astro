@@ -48,6 +48,15 @@ const { Content } = await entry.render();
 					{entry.data.img && <img src={entry.data.img} alt={entry.data.img_alt || ''} />}
 					<div class="content">
 						<Content />
+						{
+							entry.data.url && (
+								<p>
+									<a href={entry.data.url} target="_blank" rel="noopener noreferrer">
+										Visit website <Icon icon="arrow-right" size="1.2em" />
+									</a>
+								</p>
+							)
+						}
 					</div>
 				</div>
 			</main>
