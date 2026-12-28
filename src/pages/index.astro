@@ -15,6 +15,7 @@ import PortfolioPreview from '../components/PortfolioPreview.astro';
 // Page section components
 import ContactCTA from '../components/ContactCTA.astro';
 import Skills from '../components/Skills.astro';
+import { site } from '../site.config';
 
 // Content Fetching: List four most recent work projects
 const projects = (await getCollection('work'))
@@ -30,23 +31,18 @@ const projects = (await getCollection('work'))
 		<div class="wrapper stack gap-8 lg:gap-20">
 			<header class="hero">
 				<Hero
-					title="Hello, my name is Tek-konnect"
-					tagline="I am a Creative Developer who is currently based in Lagos State, Nigeria."
+					title="We design and build websites"
+					tagline={`Innovate. Create. Connect. Tek-konnect is a web studio in ${site.location}.`}
 					align="start"
 				>
 					<div class="roles">
-						<Pill><Icon icon="code" size="1.33em" /> Developer</Pill>
-						<Pill><Icon icon="microphone-stage" size="1.33em" /> Speaker</Pill>
-						<Pill><Icon icon="pencil-line" size="1.33em" /> Writer</Pill>
+						<Pill><Icon icon="code" size="1.33em" /> Development</Pill>
+						<Pill><Icon icon="pencil-line" size="1.33em" /> Design</Pill>
+						<Pill><Icon icon="rocket-launch" size="1.33em" /> Automation</Pill>
 					</div>
 				</Hero>
 
-				<img
-					alt="Jeanine White smiling in a red plaid shirt and tortoise shell glasses"
-					width="480"
-					height="620"
-					src="/assets/demopic copy.jpg"
-				/>
+				<img alt="A website design by Tek-konnect" width="1440" height="799" src="/assets/work/designer.webp" />
 			</header>
 
 			<Skills />
@@ -56,7 +52,7 @@ const projects = (await getCollection('work'))
 			<section class="section with-background with-cta">
 				<header class="section-header stack gap-2 lg:gap-4">
 					<h3>Selected Work</h3>
-					<p>Take a look below at some of my featured work for clients from the past few years.</p>
+					<p>A selection of websites we have designed and built.</p>
 				</header>
 
 				<div class="gallery">
@@ -78,28 +74,6 @@ const projects = (await getCollection('work'))
 					</CallToAction>
 				</div>
 			</section>
-
-			<section class="section with-background bg-variant">
-				<header class="section-header stack gap-2 lg:gap-4">
-					<h3>Mentions</h3>
-					<p>
-						I have been fortunate enough to receive praise for my work in several publications. Take
-						a look below to learn more.
-					</p>
-				</header>
-
-				<div class="gallery">
-					<Grid variant="small">
-						{
-							['Medium', 'BuzzFeed', 'The Next Web', 'awwwards.', 'TechCrunch'].map((brand) => (
-								<li class="mention-card">
-									<p>{brand}</p>
-								</li>
-							))
-						}
-					</Grid>
-				</div>
-			</section>
 		</main>
 
 		<ContactCTA />
@@ -119,9 +93,9 @@ const projects = (await getCollection('work'))
 	}
 
 	.hero img {
-		aspect-ratio: 5 / 4;
+		aspect-ratio: 16 / 9;
 		object-fit: cover;
-		object-position: top;
+		object-position: left top;
 		border-radius: 1.5rem;
 		box-shadow: var(--shadow-md);
 	}
@@ -129,7 +103,7 @@ const projects = (await getCollection('work'))
 	@media (min-width: 50em) {
 		.hero {
 			display: grid;
-			grid-template-columns: 6fr 4fr;
+			grid-template-columns: 1fr 1fr;
 			padding-inline: 2.5rem;
 			gap: 3.75rem;
 		}
@@ -141,9 +115,9 @@ const projects = (await getCollection('work'))
 		}
 
 		.hero img {
-			aspect-ratio: 3 / 4;
-			border-radius: 4.5rem;
-			object-fit: cover;
+			width: 100%;
+			height: auto;
+			align-self: center;
 		}
 	}
 
@@ -225,28 +199,6 @@ const projects = (await getCollection('work'))
 
 		.cta {
 			grid-area: cta;
-		}
-	}
-
-	/* ====================================================== */
-
-	.mention-card {
-		display: flex;
-		height: 7rem;
-		justify-content: center;
-		align-items: center;
-		text-align: center;
-		border: 1px solid var(--gray-800);
-		border-radius: 1.5rem;
-		color: var(--gray-300);
-		background: var(--gradient-subtle);
-		box-shadow: var(--shadow-sm);
-	}
-
-	@media (min-width: 50em) {
-		.mention-card {
-			border-radius: 1.5rem;
-			height: 9.5rem;
 		}
 	}
 </style>

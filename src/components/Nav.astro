@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import type { iconPaths } from './IconPaths';
+import { site } from '../site.config';
 
 /** Main menu items */
 const textLinks: { label: string; href: string }[] = [
@@ -10,30 +10,21 @@ const textLinks: { label: string; href: string }[] = [
 	{ label: 'About', href: '/about/' },
 ];
 
-/** Icon links to social media — edit these with links to your profiles! */
-const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[] = [
-	{ label: 'Twitter', href: 'https://twitter.com/me', icon: 'twitter-logo' },
-	{ label: 'Twitch', href: 'https://twitch.tv/me', icon: 'twitch-logo' },
-	{ label: 'GitHub', href: 'https://github.com/me', icon: 'github-logo' },
-	{ label: 'CodePen', href: 'https://codepen.io/me', icon: 'codepen-logo' },
-	{ label: 'dribbble', href: 'https://dribbble.com/me', icon: 'dribbble-logo' },
-	{ label: 'YouTube', href: 'https://www.youtube.com/@me/', icon: 'youtube-logo' },
-];
+/** Icon links to social media: set the URLs in src/site.config.ts */
+const iconLinks = (
+	[
+		{ label: 'Twitter', href: site.socials.twitter, icon: 'twitter-logo' },
+		{ label: 'GitHub', href: site.socials.github, icon: 'github-logo' },
+		{ label: 'CodePen', href: site.socials.codepen, icon: 'codepen-logo' },
+		{ label: 'YouTube', href: site.socials.youtube, icon: 'youtube-logo' },
+	] as const
+).filter(({ href }) => href);
 ---
 
 <nav>
 	<div class="menu-header">
 		<a href="/" class="site-title">
-			
-			<!-- <Icon icon="terminal-window" color="var(--accent-regular)" size="1.6em" gradient /> -->
-			<!-- Tek-konnect -->
-			<img
-					alt="Jeanine White smiling in a red plaid shirt and tortoise "
-					width="100"
-					height="120"
-				
-					src="/assets/tek-logo.png"
-				/>
+			<img alt="Tek-konnect home" width="150" height="50" src="/assets/logo.png" />
 		</a>
 		<menu-button>
 			<template>
